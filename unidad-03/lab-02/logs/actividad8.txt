@@ -1,0 +1,10 @@
+admin> db.getProfilingStatus()
+{ was: 0, slowms: 100, sampleRate: 1, ok: 1 }
+admin> db.system.profile.countDocuments()
+0
+
+
+PS C:\Users\HP\Documents\lab02-dba\unidad-03\lab-02> docker exec -it laboratorio_02 mongosh "mongodb://admin:Admin_Practica_2026@127.0.0.1:27017/comercializadora?authSource=admin" --quiet --eval 'EJSON.stringify(db.system.profile.find({}, { op: 1, ns: 1, user: 1, client: 1, appName: 1, ts: 1, "command.q": 1, "command.u": 1 }).toArray(), null, 2)'  > .\evidencias\system-profile-2.json
+
+
+PS C:\Users\HP\Documents\lab02-dba\unidad-03\lab-02> docker exec -it laboratorio_02 mongosh "mongodb://admin:Admin_Practica_2026@127.0.0.1:27017/comercializadora?authSource=admin" --quiet --eval 'db.adminCommand({ getLog: "global" }).log.join("\n")'  > .\evidencias\bitacora-mongod.log

@@ -1,0 +1,10 @@
+comercializadora> use admin
+switched to db admin
+admin> db.version()
+7.0.43
+admin> db.adminCommand({ buildInfo: 1 }).modules
+[]
+admin> db.serverCmdLineOpts().parsed
+{ net: { bindIp: '*' }, security: { authorization: 'enabled' } }
+admin>
+

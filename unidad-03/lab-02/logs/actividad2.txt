@@ -1,0 +1,177 @@
+admin> db.getProfilingStatus()
+{ was: 0, slowms: 100, sampleRate: 1, ok: 1 }
+
+
+PS C:\Users\HP> docker exec laboratorio_02 mongosh "mongodb://app_ventas:Ventas_Practica_2026@127.0.0.1:27017/comercializadora?appName=app-ventas-web" --quiet --eval "db.clientes.updateOne({ _id: 3 }, { `$set: { rfc: 'GAMA780912XXX' } })"
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+
+admin> db.system.profile.countDocuments()
+0
+admin> bitacora().filter(e => JSON.stringify(e).includes("GAMA780912XXX")).length
+1
+admin> bitacora().filter(e => JSON.stringify(e).includes("app-ventas-web")).map(e => ({ t: e.t, c: e.c, ctx: e.ctx, msg: e.msg }))
+[
+  {
+    t: { '$date': '2026-11-22T16:14:53.591+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn19',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:14:53.591+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn19',
+    msg: 'Connection not authenticating'
+  },
+  {
+    t: { '$date': '2026-11-22T16:14:53.601+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn20',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:14:53.608+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn20',
+    msg: 'Failed to authenticate'
+  },
+  {
+    t: { '$date': '2026-11-22T16:14:53.612+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn20',
+    msg: 'Failed to authenticate'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:05.645+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn29',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:05.645+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn29',
+    msg: 'Connection not authenticating'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:05.654+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn30',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:05.656+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn30',
+    msg: 'Failed to authenticate'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:05.660+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn30',
+    msg: 'Failed to authenticate'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:44.912+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn31',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:44.912+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn31',
+    msg: 'Connection not authenticating'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:44.924+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn32',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:44.949+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn32',
+    msg: 'Successfully authenticated'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:45.147+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn33',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:45.148+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn34',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:45.172+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn33',
+    msg: 'Successfully authenticated'
+  },
+  {
+    t: { '$date': '2026-11-22T16:20:45.172+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn34',
+    msg: 'Successfully authenticated'
+  },
+  {
+    t: { '$date': '2026-11-22T16:26:31.789+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn36',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:26:31.789+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn36',
+    msg: 'Connection not authenticating'
+  },
+  {
+    t: { '$date': '2026-11-22T16:26:31.799+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn37',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:26:31.821+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn37',
+    msg: 'Successfully authenticated'
+  },
+  {
+    t: { '$date': '2026-11-22T16:26:32.029+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn38',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:26:32.031+00:00' },
+    c: 'NETWORK',
+    ctx: 'conn39',
+    msg: 'client metadata'
+  },
+  {
+    t: { '$date': '2026-11-22T16:26:32.059+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn38',
+    msg: 'Successfully authenticated'
+  },
+  {
+    t: { '$date': '2026-11-22T16:26:32.059+00:00' },
+    c: 'ACCESS',
+    ctx: 'conn39',
+    msg: 'Successfully authenticated'
+  }
+]

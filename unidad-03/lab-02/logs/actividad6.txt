@@ -1,0 +1,58 @@
+comercializadora> bitacora()
+|   .filter(e => e.msg === "Profiler settings changed")
+|   .map(e => ({ t: e.t, ctx: e.ctx, msg: e.msg, attr: e.attr }))
+|
+[
+  {
+    t: { '$date': '2026-11-23T01:41:19.284+00:00' },
+    ctx: 'conn9',
+    msg: 'Profiler settings changed',
+    attr: {
+      from: { level: 0, slowms: 100, sampleRate: 1 },
+      to: { level: 2, slowms: 100, sampleRate: 1 },
+      db: 'comercializadora'
+    }
+  },
+  {
+    t: { '$date': '2026-11-23T01:47:37.595+00:00' },
+    ctx: 'conn9',
+    msg: 'Profiler settings changed',
+    attr: {
+      from: { level: 2, slowms: 100, sampleRate: 1 },
+      to: { level: 0, slowms: 100, sampleRate: 1 },
+      db: 'comercializadora'
+    }
+  },
+  {
+    t: { '$date': '2026-11-23T01:47:58.653+00:00' },
+    ctx: 'conn9',
+    msg: 'Profiler settings changed',
+    attr: {
+      from: { level: 0, slowms: 100, sampleRate: 1 },
+      to: {
+        level: 1,
+        slowms: 100,
+        sampleRate: 1,
+        filter: { op: { '$in': [ 'insert', 'remove', 'update' ] } }
+      },
+      db: 'comercializadora'
+    }
+  }
+]
+
+
+comercializadora> bitacora()
+|   .filter(e => e.ctx === "conn9" && e.msg === "Successfully authenticated")
+|   .map(e => ({ t: e.t, ctx: e.ctx, user: e.attr.user, db: e.attr.db, client: e.attr.client }))
+|
+[
+  {
+    t: { '$date': '2026-11-23T01:36:38.241+00:00' },
+    ctx: 'conn9',
+    user: 'admin',
+    db: 'admin',
+    client: '127.0.0.1:58092'
+  }
+]
+
+

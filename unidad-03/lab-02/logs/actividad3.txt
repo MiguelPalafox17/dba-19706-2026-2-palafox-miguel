@@ -1,0 +1,64 @@
+admin> use comercializadora
+switched to db comercializadora
+comercializadora> db.setProfilingLevel(2)
+{ was: 0, slowms: 100, sampleRate: 1, ok: 1 }
+comercializadora> db.getProfilingStatus()
+{ was: 2, slowms: 100, sampleRate: 1, ok: 1 }
+
+
+PS C:\Users\HP> docker exec -it laboratorio_02 mongosh "mongodb://app_ventas:Ventas_Practica_2026@127.0.0.1:27017/comercializadora?appName=app-ventas-web" --quiet --eval "db.clientes.find({ ciudad: 'Culiacán' }, { nombre: 1, ciudad: 1 }).toArray(); db.clientes.updateOne({ _id: 3 }, { `$set: { rfc: 'GAMA780912XYZ' } }); db.clientes.deleteOne({ _id: 2 });"
+{ acknowledged: true, deletedCount: 1 }
+
+
+comercializadora> db.system.profile.find( { ns: "comercializadora.clientes" }, { op: 1, ns: 1, command: 1, user: 1, client: 1, appName: 1, ts: 1, millis: 1, nreturned: 1, docsExamined: 1, nModified: 1, ndeleted: 1 } ).sort({ ts: 1 })
+[
+  {
+    op: 'query',
+    ns: 'comercializadora.clientes',
+    command: {
+      find: 'clientes',
+      filter: { ciudad: 'Culiacán' },
+      projection: { nombre: 1, ciudad: 1 },
+      lsid: { id: UUID('c0c9a775-ec3a-4636-b600-3e17a8a2864f') },
+      '$db': 'comercializadora'
+    },
+    docsExamined: 5,
+    nreturned: 3,
+    millis: 1,
+    ts: ISODate('2026-11-22T16:30:56.357Z'),
+    client: '127.0.0.1',
+    appName: 'app-ventas-web',
+    user: 'app_ventas@comercializadora'
+  },
+  {
+    op: 'update',
+    ns: 'comercializadora.clientes',
+    command: {
+      q: { _id: 3 },
+      u: { '$set': { rfc: 'GAMA780912XYZ' } },
+      multi: false,
+      upsert: false
+    },
+    docsExamined: 1,
+    nModified: 1,
+    millis: 0,
+    ts: ISODate('2026-11-22T16:30:56.364Z'),
+    client: '127.0.0.1',
+    appName: 'app-ventas-web',
+    user: 'app_ventas@comercializadora'
+  },
+  {
+    op: 'remove',
+    ns: 'comercializadora.clientes',
+    command: { q: { _id: 2 }, limit: 1 },
+    docsExamined: 1,
+    ndeleted: 1,
+    millis: 0,
+    ts: ISODate('2026-11-22T16:30:56.377Z'),
+    client: '127.0.0.1',
+    appName: 'app-ventas-web',
+    user: 'app_ventas@comercializadora'
+  }
+]
+
+

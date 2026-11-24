@@ -1,0 +1,84 @@
+PS C:\Users\HP> docker exec -it laboratorio_02 mongosh "mongodb://app_ventas:incorrecta@127.0.0.1:27017/comercializadora" --quiet --eval 'db.clientes.countDocuments()'
+MongoServerError: Authentication failed.
+
+PS C:\Users\HP> docker exec -it laboratorio_02 mongosh "mongodb://usuario_inexistente:x@127.0.0.1:27017/comercial" --quiet --eval 'db.clientes.countDocuments()'
+MongoServerError: Authentication failed.
+
+
+comercializadora> bitacora()
+|   .filter(e => e.c === "ACCESS" && e.msg === "Failed to authenticate")
+|   .map(e => ({ t: e.t, id: e.id, ctx: e.ctx, user: e.attr.user, client: e.attr.client, error: e.attr.error, result: e.attr.result, app: e.attr.doc.application.name }))
+|
+[
+  {
+    t: { '$date': '2026-11-23T01:49:32.168+00:00' },
+    id: 5286307,
+    ctx: 'conn36',
+    user: 'app_ventas',
+    client: '127.0.0.1:55996',
+    error: 'UserNotFound: Could not find user "app_ventas" for db "comercial"',
+    result: 11,
+    app: 'app-ventas-web'
+  },
+  {
+    t: { '$date': '2026-11-23T01:49:32.173+00:00' },
+    id: 5286307,
+    ctx: 'conn36',
+    user: 'app_ventas',
+    client: '127.0.0.1:55996',
+    error: 'UserNotFound: Could not find user "app_ventas" for db "comercial"',
+    result: 11,
+    app: 'app-ventas-web'
+  },
+  {
+    t: { '$date': '2026-11-23T01:52:55.746+00:00' },
+    id: 5286307,
+    ctx: 'conn42',
+    user: 'app_ventas',
+    client: '127.0.0.1:35328',
+    error: 'UserNotFound: Could not find user "app_ventas" for db "comercial"',
+    result: 11,
+    app: 'mongosh 2.10.0'
+  },
+  {
+    t: { '$date': '2026-11-23T01:52:55.750+00:00' },
+    id: 5286307,
+    ctx: 'conn42',
+    user: 'app_ventas',
+    client: '127.0.0.1:35328',
+    error: 'UserNotFound: Could not find user "app_ventas" for db "comercial"',
+    result: 11,
+    app: 'mongosh 2.10.0'
+  },
+  {
+    t: { '$date': '2026-11-23T01:53:05.864+00:00' },
+    id: 5286307,
+    ctx: 'conn44',
+    user: 'app_ventas',
+    client: '127.0.0.1:55274',
+    error: 'AuthenticationFailed: SCRAM authentication failed, storedKey mismatch',
+    result: 18,
+    app: 'mongosh 2.10.0'
+  },
+  {
+    t: { '$date': '2026-11-23T01:54:04.832+00:00' },
+    id: 5286307,
+    ctx: 'conn46',
+    user: 'usuario_inexistente',
+    client: '127.0.0.1:55248',
+    error: 'UserNotFound: Could not find user "usuario_inexistente" for db "comercial"',
+    result: 11,
+    app: 'mongosh 2.10.0'
+  },
+  {
+    t: { '$date': '2026-11-23T01:54:04.836+00:00' },
+    id: 5286307,
+    ctx: 'conn46',
+    user: 'usuario_inexistente',
+    client: '127.0.0.1:55248',
+    error: 'UserNotFound: Could not find user "usuario_inexistente" for db "comercial"',
+    result: 11,
+    app: 'mongosh 2.10.0'
+  }
+]
+
