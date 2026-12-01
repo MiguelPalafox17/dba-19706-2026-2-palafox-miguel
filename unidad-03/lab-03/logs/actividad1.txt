@@ -1,0 +1,63 @@
+comercializadora=# \dn
+        List of schemas
+   Name    |       Owner
+-----------+-------------------
+ auditoria | postgres
+ dba       | postgres
+ public    | pg_database_owner
+(3 rows)
+
+comercializadora=# SHOW log_statement;
+ log_statement
+---------------
+ ddl
+(1 row)
+
+comercializadora=# SELECT count(*) FROM dba.bitacora;
+ count
+-------
+    17
+(1 row)
+
+comercializadora=# INSERT INTO clientes (nombre, correo, telefono, rfc, edad, ciudad, codigo_postal) VALUES
+('Ana Lopez', 'ANA.LOPEZ@example.test', '6671234567', 'LOAA850315AB', 41, 'Culiacan', '80000'),
+('Jorge Díaz', 'sin-correo', '667', NULL, -3, 'Culiacán', '8000');
+INSERT 0 2
+comercializadora=#
+
+
+comercializadora=# SELECT lower(correo) AS correo_normalizado, count(*) AS registros, string_agg(id::text, ', ') AS ids
+FROM clientes GROUP BY lower(correo) HAVING count(*) > 1;
+     correo_normalizado     | registros |   ids
+----------------------------+-----------+----------
+ laura.sanchez@example.test |         2 | 5, 10
+ luis.torres@example.test   |         2 | 4, 9
+ carlos.perez@example.test  |         2 | 7, 2
+ maria.garcia@example.test  |         2 | 8, 3
+ ana.lopez@example.test     |         3 | 6, 1, 12
+(5 rows)
+
+
+comercializadora=# SELECT id, nombre, rfc FROM clientes WHERE rfc IS NULL OR rfc !~ '^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$';
+ id |   nombre   |     rfc
+----+------------+--------------
+ 12 | Ana Lopez  | LOAA850315AB
+ 13 | Jorge Díaz |
+(2 rows)
+
+
+comercializadora=# SELECT id, nombre, edad FROM clientes WHERE edad IS NOT NULL AND (edad < 18 OR edad > 120);
+ id |   nombre   | edad
+----+------------+------
+ 13 | Jorge Díaz |   -3
+(1 row)
+
+
+comercializadora=# SELECT count(*) AS total, count(*) FILTER (WHERE telefono IS NULL) AS sin_telefono, count(*) FILTER (WHERE rfc IS
+NULL) AS sin_rfc FROM clientes;
+ total | sin_telefono | sin_rfc
+-------+--------------+---------
+    12 |            0 |       1
+(1 row)
+
+

@@ -1,0 +1,67 @@
+comercializadora=# COMMENT ON TABLE clientes IS 'Clientes de Comercializadora Norte. Propietario: Gerencia Comercial. Custodio: DBA. Clasificación: confidencial (contiene datos personales).';
+COMMENT ON COLUMN clientes.id IS 'Identificador interno del cliente. Generado por el sistema.';
+COMMENT ON COLUMN clientes.nombre IS 'Nombre completo. Dato personal identificador directo.';
+COMMENT ON COLUMN clientes.correo IS 'Correo de contacto. Dato personal. Uso: notificaciones al cliente.';
+COMMENT ON COLUMN clientes.rfc IS 'RFC del cliente. Dato personal. Uso: facturación. Cambios auditados en auditoria.cambios_clientes.';
+COMMENT ON COLUMN clientes.edad IS 'Edad en años cumplidos. Dato personal. Uso: analítica agregada.';
+COMMENT ON COLUMN clientes.telefono IS 'Numero de contacto. Dato personal. Uso: contacto telefonico al cliente';
+COMMENT ON COLUMN clientes.ciudad IS 'Ciudad donde se encuentra el cliente. Dato personal identificador indirecto. Uso: logistica';
+COMMENT ON COLUMN clientes.codigo_postal IS 'Codigo postal del cliente. Dato personal identificador indirecto. Uso: logistica';
+COMMENT ON COLUMN clientes.fecha_alta IS 'Fecha del registro del cliente. Generado por el sistema';
+COMMENT ON COLUMN clientes.segmento IS 'Frecuencia del cliente. Uso: analitica agregada';
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+
+
+comercializadora=# SELECT c.ordinal_position          AS pos,
+       c.column_name               AS columna,
+       c.data_type                 AS tipo,
+       c.character_maximum_length  AS longitud,
+       c.is_nullable               AS acepta_nulos,
+       c.column_default            AS valor_por_defecto,
+       col_description('public.clientes'::regclass, c.ordinal_position) AS descripcion
+FROM information_schema.columns c
+WHERE c.table_schema = 'public'
+  AND c.table_name = 'clientes'
+ORDER BY c.ordinal_position;
+
+ pos |    columna    |       tipo        | longitud | acepta_nulos |          valor_por_defecto           |                                            descripcion
+-----+---------------+-------------------+----------+--------------+--------------------------------------+----------------------------------------------------------------------------------------------------
+   1 | id            | bigint            |          | NO           | nextval('clientes_id_seq'::regclass) | Identificador interno del cliente. Generado por el sistema.
+   2 | nombre        | character varying |      120 | NO           |                                      | Nombre completo. Dato personal identificador directo.
+   3 | correo        | character varying |      150 | NO           |                                      | Correo de contacto. Dato personal. Uso: notificaciones al cliente.
+   4 | telefono      | character varying |       20 | YES          |                                      | Numero de contacto. Dato personal. Uso: contacto telefonico al cliente
+   5 | rfc           | character varying |       13 | YES          |                                      | RFC del cliente. Dato personal. Uso: facturación. Cambios auditados en auditoria.cambios_clientes.
+   6 | edad          | integer           |          | YES          |                                      | Edad en años cumplidos. Dato personal. Uso: analítica agregada.
+   7 | ciudad        | character varying |       80 | YES          |                                      | Ciudad donde se encuentra el cliente. Dato personal identificador indirecto. Uso: logistica
+   8 | codigo_postal | character varying |       10 | YES          |                                      | Codigo postal del cliente. Dato personal identificador indirecto. Uso: logistica
+   9 | fecha_alta    | date              |          | YES          | CURRENT_DATE                         | Fecha del registro del cliente. Generado por el sistema
+  10 | segmento      | character varying |       20 | YES          |                                      | Frecuencia del cliente. Uso: analitica agregada
+(10 rows)
+
+
+docker exec laboratorio psql -U postgres -d comercializadora --csv -c "SELECT c.column_name AS columna, c.data_type AS tipo, c.character_maximum_length AS longitud, c.is_nullable AS acepta_nulos, col_description('public.clientes'::regclass, c.ordinal_position) AS descripcion FROM information_schema.columns c WHERE c.table_schema = 'public' AND c.table_name = 'clientes' ORDER BY c.ordinal_position" > evidencias/diccionario-clientes.csv
+columna,tipo,longitud,acepta_nulos,descripcion
+
+id,bigint,,NO,Identificador interno del cliente. Generado por el sistema.
+nombre,character varying,120,NO,Nombre completo. Dato personal identificador directo.
+correo,character varying,150,NO,Correo de contacto. Dato personal. Uso: notificaciones al cliente.
+telefono,character varying,20,YES,Numero de contacto. Dato personal. Uso: contacto telefonico al cliente
+rfc,character varying,13,YES,RFC del cliente. Dato personal. Uso: facturación. Cambios auditados en auditoria.cambios_clientes.
+edad,integer,,YES,Edad en años cumplidos. Dato personal. Uso: analítica agregada.
+ciudad,character varying,80,YES,Ciudad donde se encuentra el cliente. Dato personal identificador indirecto. Uso: logistica
+codigo_postal,character varying,10,YES,Codigo postal del cliente. Dato personal identificador indirecto. Uso: logistica
+fecha_alta,date,,YES,Fecha del registro del cliente. Generado por el sistema
+segmento,character varying,20,YES,Frecuencia del cliente. Uso: analitica agregada
+
+
+
