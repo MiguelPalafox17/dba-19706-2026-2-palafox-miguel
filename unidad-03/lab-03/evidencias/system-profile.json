@@ -1,0 +1,60 @@
+]0;mongosh mongodb://<credentials>@127.0.0.1:27017/comercializadora?authSource=admin&directConnection=true&serverSelectionTimeoutMS=2000[
+  {
+    "op": "query",
+    "ns": "comercializadora.clientes",
+    "command": {},
+    "ts": {
+      "$date": "2026-11-23T01:41:48.422Z"
+    },
+    "client": "127.0.0.1",
+    "appName": "app-ventas-web",
+    "user": "app_ventas@comercializadora"
+  },
+  {
+    "op": "update",
+    "ns": "comercializadora.clientes",
+    "command": {
+      "q": {
+        "_id": 3
+      },
+      "u": {
+        "$set": {
+          "rfc": "GAMA780912XYZ"
+        }
+      }
+    },
+    "ts": {
+      "$date": "2026-11-23T01:41:48.428Z"
+    },
+    "client": "127.0.0.1",
+    "appName": "app-ventas-web",
+    "user": "app_ventas@comercializadora"
+  },
+  {
+    "op": "remove",
+    "ns": "comercializadora.clientes",
+    "command": {
+      "q": {
+        "_id": 2
+      }
+    },
+    "ts": {
+      "$date": "2026-11-23T01:41:48.434Z"
+    },
+    "client": "127.0.0.1",
+    "appName": "app-ventas-web",
+    "user": "app_ventas@comercializadora"
+  },
+  {
+    "op": "query",
+    "ns": "comercializadora.system.profile",
+    "command": {},
+    "ts": {
+      "$date": "2026-11-23T01:42:35.449Z"
+    },
+    "client": "127.0.0.1",
+    "appName": "mongosh 2.10.0",
+    "user": "admin@admin"
+  }
+]
+]0;

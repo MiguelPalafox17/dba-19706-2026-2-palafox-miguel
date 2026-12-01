@@ -1,0 +1,14 @@
+ id_evento |            momento            | usuario_sesion |   aplicacion   | operacion | id_cliente 
+-----------+-------------------------------+----------------+----------------+-----------+------------
+        19 | 2026-11-28 20:23:28.08334+00  | postgres       | psql           | INSERT    |         13
+        18 | 2026-11-28 20:23:28.08334+00  | postgres       | psql           | INSERT    |         12
+        17 | 2026-11-19 03:08:39.167092+00 | app_ventas     | app-ventas-web | UPDATE    |          2
+        16 | 2026-11-19 03:08:39.135048+00 | app_ventas     | app-ventas-web | UPDATE    |          1
+        15 | 2026-11-17 15:01:56.366945+00 | app_ventas     | app-ventas-web | UPDATE    |          2
+        14 | 2026-11-17 15:01:56.339738+00 | app_ventas     | app-ventas-web | UPDATE    |          1
+        13 | 2026-11-17 03:09:03.8837+00   | postgres       | psql           | UPDATE    |          3
+        12 | 2026-11-17 03:09:03.8837+00   | postgres       | psql           | UPDATE    |         10
+        11 | 2026-11-17 03:09:03.8837+00   | postgres       | psql           | UPDATE    |          9
+        10 | 2026-11-17 03:09:03.8837+00   | postgres       | psql           | UPDATE    |          8
+(10 rows)
+
